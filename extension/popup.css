@@ -138,6 +138,34 @@ li {
   margin-bottom: 4px;
 }
 
+.tab-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.tab-box.here {
+  background: #14532d;
+  border: 1px solid #16a34a;
+}
+.tab-box.other {
+  background: #1e293b;
+  border: 1px dashed #64748b;
+}
+.tab-box.other .row {
+  margin-top: 8px;
+}
+.tab-box.other button {
+  flex: 1;
+  font-size: 12px;
+  background: #334155;
+}
+
+li.warn {
+  background: #422006;
+  color: #fde68a;
+}
+
 .muted {
   color: var(--muted);
   font-size: 12px;

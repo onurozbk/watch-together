@@ -34,6 +34,14 @@
     </form>
 
     <section id="room-view" hidden>
+      <div id="tab-here" class="tab-box here" hidden>✅ <strong>Bu sekmede</strong> bağlısın</div>
+      <div id="tab-other" class="tab-box other" hidden>
+        <div>📌 Odaya <strong>başka bir sekmede</strong> bağlısın</div>
+        <div class="row">
+          <button id="go-tab" type="button">O sekmeye git</button>
+          <button id="move-tab" type="button">Bu sekmeye taşı</button>
+        </div>
+      </div>
       <p class="room-line">
         Oda: <strong id="room-name"></strong>
         <button id="copy" type="button" title="Oda kodunu kopyala">📋</button>
