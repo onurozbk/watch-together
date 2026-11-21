@@ -19,6 +19,10 @@ spec:
       imagePullSecrets:
         - name: ghcr # ghcr.io paketi private ise gerekli
       terminationGracePeriodSeconds: 10
+      # Pod ele geçirilse bile Kubernetes API'sine erişecek bir kimlik/token yok
+      automountServiceAccountToken: false
+      # Kümedeki diğer servislerin adresleri ortam değişkeni olarak pod'a sızmasın
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000 # node imajındaki "node" kullanıcısı

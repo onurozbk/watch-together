@@ -19,7 +19,7 @@
       <label>
         Oda kodu
         <div class="row">
-          <input id="room" required maxlength="64" placeholder="ör. film-gecesi" />
+          <input id="room" required minlength="8" maxlength="64" placeholder="🎲 ile üret" />
           <button type="button" id="random" title="Rastgele oda kodu">🎲</button>
         </div>
       </label>
@@ -52,7 +52,7 @@
     </section>
 
     <p id="error" class="error" hidden></p>
-    <p class="muted hint">Herkes aynı filmi açıp aynı oda koduyla katılmalı.</p>
+    <p class="muted hint">Herkes aynı filmi açıp aynı oda koduyla katılmalı.<br />🔒 Uçtan uca şifreli — sunucu hiçbir şeyi okuyamaz.</p>
 
     <script src="popup.js"></script>
   </body>

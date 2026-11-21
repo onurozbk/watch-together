@@ -25,9 +25,10 @@ Prime Video, Netflix, YouTube, Disney+ ve video oynatıcısı olan çoğu sitede
 - Eklenti **sadece videoyu oynatır, durdurur ve sarar.** Başka hiçbir şey yapmaz.
 - **Çerezlerine, şifrelerine ya da sayfa içeriğine erişmez.** Eklentinin bunun için izni bile yok.
 - **Sen "Odaya katıl"a basmadan hiçbir sunucuya bağlanmaz.** Odadan çıkınca ya da sekmeyi kapatınca bağlantı kesilir.
-- Sadece katıldığın sekmede ve sadece izin verdiğin sitede çalışır. Diğer sekmelerini göremez.
-- Diğer kişiler **IP adresini göremez.** Herkes yalnızca sunucuyla konuşur. Diğerleri sadece adını ve videoyu ne zaman oynatıp durdurduğunu görür.
-- Oda kodu ve izlediğin sayfa sunucuya **şifrelenmiş (hash'lenmiş)** olarak gider.
+- Sadece katıldığın sekmede ve sadece izin verdiğin sitede çalışır. Diğer sekmelerini göremez. **Odadan çıkınca site izni geri alınır.**
+- Diğer kişiler **IP adresini göremez.** Herkes yalnızca sunucuyla konuşur.
+- **Uçtan uca şifreli:** Adın, video zamanı ve izlediğin sayfa oda kodunla şifrelenir. Sunucu bunları okuyamaz. Sunucu ele geçirilse bile sahte komut gönderemez, eski mesajları tekrar oynatamaz.
+- Oda kodu şifreleme anahtarıdır. 🎲 ile üretilen kodu sadece birlikte izleyeceğin kişilerle paylaş.
 
 ## Kendi sunucunu çalıştırmak istersen
 

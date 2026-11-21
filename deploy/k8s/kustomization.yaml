@@ -6,6 +6,7 @@ namespace: watch-together
 resources:
   - namespace.yaml
   - server.yaml
+  - networkpolicy.yaml
   - ingress.yaml
 images:
   # newTag'i GitHub Actions (.github/workflows/deploy.yml) her deploy'da günceller — elle değiştirme.

@@ -25,7 +25,7 @@ function render({ status, session }) {
     $("tab-other").hidden = here;
     $("room-name").textContent = session.room;
     const ul = $("members");
-    ul.innerHTML = "";
+    ul.replaceChildren();
     const mismatched = status.mismatched || [];
     for (const m of status.members) {
       const li = document.createElement("li");
@@ -68,7 +68,7 @@ function requestSiteAccess() {
 }
 
 async function sendJoin(params) {
-  const res = await chrome.runtime.sendMessage({ cmd: "join", ...params });
+  const res = await chrome.runtime.sendMessage({ cmd: "join", ...params, origin: currentOrigin });
   if (!res?.ok) showError(res?.error || "Katılınamadı");
 }
 
@@ -87,20 +87,22 @@ async function init() {
 }
 
 $("random").addEventListener("click", () => {
-  // Tahmin edilemez 10 karakterlik kod (karışan 0/o, 1/l harfleri yok)
+  // Tahmin edilemez 12 karakterlik kod (~60 bit) (karışan 0/o, 1/l harfleri yok)
   const chars = "abcdefghijkmnpqrstuvwxyz23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
   $("room").value = [...bytes].map((b) => chars[b % chars.length]).join("");
 });
 
 $("join-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!currentOrigin || currentTabId == null) return showError("Bu sayfada kullanılamaz (yalnızca https siteler).");
-  const access = requestSiteAccess(); // kullanıcı tıklaması içinde, await'ten önce
-
   const name = $("name").value.trim();
   const room = $("room").value.trim();
   const serverUrl = $("server").value.trim();
+  // Kısa kodlar tahmin edilebilir → şifreleme anahtarı da tahmin edilebilir olur
+  if (room.length < 8) return showError("Oda kodu en az 8 karakter olmalı. 🎲 ile güçlü bir kod üret.");
+
+  const access = requestSiteAccess(); // kullanıcı tıklaması içinde, ilk await'ten önce
   if (!(await access)) return showError("Bu siteye erişim izni verilmedi.");
 
   await chrome.storage.local.set({ name, room, server: serverUrl });

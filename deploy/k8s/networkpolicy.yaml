@@ -1,0 +1,23 @@
+# Sunucu ele geçirilse bile kümedeki başka hiçbir şeye (veritabanları, diğer uygulamalar,
+# Kubernetes API) ve internete bağlanamasın.
+#  - Giriş: yalnızca Traefik'ten (kube-system), yalnızca 8080 portuna.
+#  - Çıkış: TAMAMEN kapalı. Sunucunun dışarıya bağlanmasına hiç gerek yok
+#    (gelen WebSocket bağlantılarına verilen yanıtlar çıkış kuralından etkilenmez).
+# k3s, NetworkPolicy'yi varsayılan olarak destekler (dahili kube-router).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: watch-together-server
+spec:
+  podSelector:
+    matchLabels: { app: watch-together-server }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+          podSelector:
+            matchLabels: { app.kubernetes.io/name: traefik }
+      ports:
+        - { protocol: TCP, port: 8080 }
+  egress: []
