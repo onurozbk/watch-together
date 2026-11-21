@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Watch Together</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🍿 Watch Together</h1>
+      <span id="status" class="pill">Bağlı değil</span>
+    </header>
+
+    <form id="join-form">
+      <label>
+        Adın
+        <input id="name" required maxlength="32" placeholder="ör. Onur" />
+      </label>
+      <label>
+        Oda kodu
+        <div class="row">
+          <input id="room" required maxlength="64" placeholder="ör. film-gecesi" />
+          <button type="button" id="random" title="Rastgele oda kodu">🎲</button>
+        </div>
+      </label>
+      <details>
+        <summary>Sunucu ayarı</summary>
+        <label>
+          Sunucu adresi
+          <input id="server" required placeholder="ws://localhost:8080" />
+        </label>
+      </details>
+      <button type="submit" class="primary">Bu sekmede odaya katıl</button>
+    </form>
+
+    <section id="room-view" hidden>
+      <p class="room-line">
+        Oda: <strong id="room-name"></strong>
+        <button id="copy" type="button" title="Oda kodunu kopyala">📋</button>
+      </p>
+      <p class="muted">Odadakiler:</p>
+      <ul id="members"></ul>
+      <button id="leave" class="danger">Odadan ayrıl</button>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+    <p class="muted hint">Herkes aynı filmi açıp aynı oda koduyla katılmalı.</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

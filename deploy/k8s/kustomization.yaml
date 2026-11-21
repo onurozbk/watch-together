@@ -1,0 +1,14 @@
+# Argo CD bu klasörü izler (bkz. deploy/argocd/application.yaml).
+# Elle uygulamak için:  kubectl apply -k deploy/k8s
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: watch-together
+resources:
+  - namespace.yaml
+  - server.yaml
+  - ingress.yaml
+images:
+  # newTag'i GitHub Actions (.github/workflows/deploy.yml) her deploy'da günceller — elle değiştirme.
+  - name: watch-together-server
+    newName: ghcr.io/onurozbk/watch-together-server
+    newTag: "latest"

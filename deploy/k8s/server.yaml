@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: watch-together-server
+  labels: { app: watch-together-server }
+spec:
+  # Odalar bellekte tutulur → tek replika olmalı (birden fazla pod olursa
+  # aynı odadaki kişiler farklı pod'lara düşüp birbirini göremez).
+  replicas: 1
+  revisionHistoryLimit: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: watch-together-server }
+  template:
+    metadata:
+      labels: { app: watch-together-server }
+    spec:
+      imagePullSecrets:
+        - name: ghcr # ghcr.io paketi private ise gerekli
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000 # node imajındaki "node" kullanıcısı
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: server
+          image: watch-together-server # kustomization.yaml → images
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: PORT, value: "8080" }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: watch-together-server
+  labels: { app: watch-together-server }
+spec:
+  selector: { app: watch-together-server }
+  ports:
+    - { name: http, port: 80, targetPort: http }

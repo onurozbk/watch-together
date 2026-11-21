@@ -1,0 +1,32 @@
+# k3s'in varsayılan ingress controller'ı Traefik (WebSocket'i ekstra ayar gerektirmeden destekler).
+# HTTPS: Traefik'in kendi Let's Encrypt resolver'ı (letsencrypt) — sudoku, birikim ve tesekkurco ile aynı.
+# Eklenti şu adrese bağlanır:  wss://watch.tesekkur.co
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: watch-together
+  annotations:
+    traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: watch-together-redirect-https@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [watch.tesekkur.co]
+  rules:
+    - host: watch.tesekkur.co
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: watch-together-server, port: { name: http } }
+---
+# http:// isteklerini https://'e yönlendirir
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
