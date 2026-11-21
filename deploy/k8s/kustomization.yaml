@@ -12,4 +12,4 @@ images:
   # newTag'i GitHub Actions (.github/workflows/deploy.yml) her deploy'da günceller — elle değiştirme.
   - name: watch-together-server
     newName: ghcr.io/onurozbk/watch-together-server
-    newTag: "ba1147e09ea7bfd47a22e1091544c36f18ef2d0c"
+    newTag: "341afdd663875553d162cb6348ae44fae90a6100"
