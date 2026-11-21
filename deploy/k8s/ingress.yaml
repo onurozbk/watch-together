@@ -1,6 +1,5 @@
 # k3s'in varsayılan ingress controller'ı Traefik (WebSocket'i ekstra ayar gerektirmeden destekler).
-# HTTPS: Traefik'in kendi Let's Encrypt resolver'ı (letsencrypt) — sudoku, birikim ve tesekkurco ile aynı.
-# Eklenti şu adrese bağlanır:  wss://watch.tesekkur.co
+# HTTPS: Traefik'in Let's Encrypt resolver'ı (letsencrypt).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
